@@ -1,5 +1,6 @@
 // Solicitudes de cita contra el backend (/api/v1/citas). Todas exigen sesión (JWT).
-// El backend decide qué ve cada uno: el PACIENTE solo sus solicitudes; ADMIN y NUTRICIONISTA todas.
+// El backend decide qué ve cada uno: el PACIENTE solo sus solicitudes, el NUTRICIONISTA su agenda
+// y el ADMIN todas.
 import { apiRequest } from './api';
 
 export const listarCitas = () => apiRequest('/citas');
@@ -26,6 +27,6 @@ export const cancelarCita = (id) => apiRequest(`/citas/${id}/cancelar`, { metodo
 export const reprogramarCita = (id, fecha, hora) =>
   apiRequest(`/citas/${id}/reprogramar`, { metodo: 'PATCH', cuerpo: { fecha, hora } });
 
-// Solo ADMIN: Confirmada, Rechazada, Pendiente...
+// ADMIN (cualquier estado) o el NUTRICIONISTA de la cita (Confirmada, Rechazada, Atendida o No asistió)
 export const cambiarEstadoCita = (id, estado) =>
   apiRequest(`/citas/${id}/estado`, { metodo: 'PATCH', cuerpo: { estado } });

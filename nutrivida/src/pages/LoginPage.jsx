@@ -24,8 +24,10 @@ export const LoginPage = () => {
         email: data.email || '',
         password: data.password || '',
       });
-      // Vuelve a la página que se pidió; si no había, el ADMIN va al panel y el resto al inicio
-      navigate(desde || (usuario.rol === 'ADMIN' ? '/admin' : '/'), { replace: true });
+      // Vuelve a la página que se pidió; si no había, el ADMIN va al panel, el NUTRICIONISTA a su agenda
+      // y el resto al inicio
+      const inicioPorRol = { ADMIN: '/admin', NUTRICIONISTA: '/agenda' };
+      navigate(desde || inicioPorRol[usuario.rol] || '/', { replace: true });
     } catch (err) {
       // 401: mensaje genérico del backend ("Correo o contraseña incorrectos.")
       // 400: faltan datos · 0: el backend no responde

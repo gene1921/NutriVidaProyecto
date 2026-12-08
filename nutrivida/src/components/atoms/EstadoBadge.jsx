@@ -5,6 +5,8 @@ const COLORES = {
   Rechazada: 'bg-danger',
   Reprogramada: 'bg-info text-dark',
   Pendiente: 'bg-warning text-dark',
+  Atendida: 'bg-primary',
+  'No asistió': 'bg-dark',
 };
 
 export const EstadoBadge = ({ estado = 'Pendiente' }) => (
