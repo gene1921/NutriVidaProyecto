@@ -7,6 +7,7 @@ export const SECCIONES_ADMIN = [
   { id: 'criticos', texto: 'Ítems críticos' },
   { id: 'categoriasAdmin', texto: 'Gestión de Categorías' },
   { id: 'usuariosCrud', texto: 'CRUD de Usuarios' },
+  { id: 'profesionales', texto: 'Profesionales y cuentas' },
   { id: 'historial', texto: 'Historial por Usuario' },
   { id: 'reportes', texto: 'Reportes y Perfil' },
 ];

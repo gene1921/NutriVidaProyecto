@@ -36,3 +36,8 @@ export const renombrarCategoria = (id, nombre) =>
 
 // ---------- Nutricionistas ----------
 export const listarNutricionistas = () => apiRequest('/nutricionistas', { conToken: false });
+
+// Solo ADMIN: vincula la cuenta de usuario (rol NUTRICIONISTA) de un profesional, o la quita con null.
+// El backend responde 400 si la cuenta no es NUTRICIONISTA y 409 si ya es de otro profesional.
+export const vincularCuentaNutricionista = (id, usuarioId) =>
+  apiRequest(`/nutricionistas/${id}/cuenta`, { metodo: 'PATCH', cuerpo: { usuarioId } });
