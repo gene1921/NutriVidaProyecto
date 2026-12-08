@@ -85,11 +85,11 @@ Todos los datos (usuarios, catálogo y solicitudes de cita) se guardan en **Post
 - Dashboard con resumen de solicitudes, catálogo y usuarios, con accesos a cada módulo.
 - Solicitudes: listado filtrable por estado, ficha/comprobante de cada solicitud, confirmar o rechazar.
 - Catálogo: CRUD completo (crear, ver, editar todos los campos y eliminar con confirmación).
-- Ítems críticos: nutricionistas con disponibilidad acotada y sus citas activas.
+- Ítems críticos con disponibilidad real desde el backend: bloques de 30 minutos libres de cada nutricionista en los próximos 7, 14 o 30 días; en rojo los críticos (10 bloques libres o menos, u 80 % de ocupación o más).
 - Categorías: crear y renombrar (el cambio se aplica a todos sus servicios).
 - Usuarios: crear con un rol, listar, editar, cambiar el rol y desactivar (contra la base de datos).
 - Historial de solicitudes de un usuario.
-- Reportes (totales por estado, ingresos confirmados, servicio más solicitado) y perfil del administrador.
+- Reportes de atenciones desde el backend con filtro por fechas: solicitudes por estado y por mes, atendidas, inasistencias, tasa de inasistencia y distribución por nutricionista (sin datos de pacientes); además ingresos del período, servicio más solicitado y perfil del administrador.
 
 ---
 
@@ -166,6 +166,7 @@ El frontend no guarda datos propios: todo pasa por la API REST del backend (`/ap
 | Catálogo y categorías | `/api/v1/servicios`, `/api/v1/categorias` | Inicio, Servicios, Categorías, Detalle, Panel › Catálogo y Categorías |
 | Nutricionistas | `/api/v1/nutricionistas` | Servicios y Equipo, Agendar Cita |
 | Solicitudes de cita | `/api/v1/citas`, `/api/v1/citas/{id}/cancelar`, `/api/v1/citas/{id}/reprogramar`, `/api/v1/citas/{id}/estado` | Agendar Cita, Mis Solicitudes, Panel › Solicitudes |
+| Reportes (solo ADMIN) | `/api/v1/reportes/atenciones?desde=&hasta=`, `/api/v1/reportes/criticos?dias=` | Panel › Reportes, Panel › Ítems críticos |
 
 - Todas las llamadas pasan por `src/services/api.js`, una instancia de **Axios** (`http`) con la dirección del backend:
     - un **interceptor de solicitud** agrega `Authorization: Bearer <token>` cuando hay sesión;
@@ -253,14 +254,17 @@ npm.cmd run test:run
 Actualmente, la suite cuenta con:
 
 ```text
-11 archivos de prueba
-31 pruebas
+14 archivos de prueba
+41 pruebas
 ```
 
 | Archivo | Pruebas | Qué verifica |
 |---|---|---|
 | `utils/validaciones.test.js` | 2 | RUT (módulo 11) y correo |
 | `services/authService.test.js` | 10 | Login, error 401, correo repetido 409, token enviado por el interceptor, servidor sin respuesta, sesión vencida; revalidación de la sesión con `/api/v1/auth/me` (sin sesión, token aceptado, token rechazado, servidor sin respuesta) |
+| `services/reportesService.test.js` | 3 | Ruta y parámetros de `/api/v1/reportes/atenciones` con el token, 403 para un rol que no es ADMIN, fechas locales y período por defecto |
+| `components/organisms/admin/AdminReportes.test.jsx` | 4 | Tasa de inasistencia, meses y nutricionistas desde el backend; filtro por fechas; no consulta si "hasta" es anterior a "desde"; ingresos del período |
+| `components/organisms/admin/AdminCriticos.test.jsx` | 3 | Crítico en rojo con su motivo; cambiar a 7 días vuelve a consultar; error si el backend no responde |
 | `components/ValidadorSesion.test.jsx` | 2 | Sin sesión muestra la app; con sesión espera `/api/v1/auth/me` y entra sin sesión si el token fue rechazado |
 | `services/citasService.test.js` | 4 | Cuerpo de la solicitud de cita, error 409, token en `/api/v1/citas`, catálogo público sin token |
 | `services/serviciosService.test.js` | 3 | Funciones del catálogo de respaldo |
