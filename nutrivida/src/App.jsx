@@ -22,6 +22,7 @@ import BlogDetallePage from './pages/BlogDetallePage';
 import RegistroPage from './pages/RegistroPage';
 
 import AgendaNutricionistaPage from './pages/AgendaNutricionistaPage';
+import PerfilPage from './pages/PerfilPage';
 
 import RutaPrivada from './components/RutaPrivada';
 import SinPermisoPage from './pages/SinPermisoPage';
@@ -143,6 +144,16 @@ function App() {
             element={
               <RutaPrivada roles={['NUTRICIONISTA']}>
                 <AgendaNutricionistaPage />
+              </RutaPrivada>
+            }
+          />
+
+          {/* Perfil propio: exige sesión (cualquier rol) */}
+          <Route
+            path="/perfil"
+            element={
+              <RutaPrivada>
+                <PerfilPage />
               </RutaPrivada>
             }
           />

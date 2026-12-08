@@ -84,6 +84,12 @@ export const NavbarNutriVida = () => {
               </NavLink>
             )}
 
+            {sesion && (
+              <NavLink to="/perfil" className={claseActiva}>
+                Mi Perfil
+              </NavLink>
+            )}
+
             {!sesion ? (
               <NavLink to="/login" className={claseActiva}>
                 Acceso
