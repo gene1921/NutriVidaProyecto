@@ -3,6 +3,7 @@ import { HeroSection } from '../components/organisms/HeroSection';
 import { BenefitsSection } from '../components/organisms/BenefitsSection';
 import { FeaturedServicesSection } from '../components/organisms/FeaturedServicesSection';
 import { ClinicInfoSection } from '../components/organisms/ClinicInfoSection';
+import { AvisoRecordatorios } from '../components/organisms/AvisoRecordatorios';
 import { useServicios } from '../context/ServiciosContext';
 import { beneficios, datosClinica, CODIGOS_DESTACADOS } from '../data/inicio';
 
@@ -15,6 +16,10 @@ export const HomePage = () => {
 
   return (
     <main className="inicio">
+      {/* Solo aparece con sesión iniciada y una cita en las próximas 24 horas */}
+      <div className="container pt-3">
+        <AvisoRecordatorios className="mb-0" />
+      </div>
       <HeroSection
         onAgendar={() => navigate('/contacto')}
         onVerServicios={() => navigate('/servicios')}

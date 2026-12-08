@@ -5,6 +5,10 @@ import { apiRequest } from './api';
 
 export const listarCitas = () => apiRequest('/citas');
 
+// Citas por atender que ya tienen su recordatorio automático (el backend lo genera 24 h antes).
+// El paciente recibe las suyas; el nutricionista, las de su agenda; el ADMIN, todas.
+export const listarRecordatorios = () => apiRequest('/citas/recordatorios');
+
 // Datos que entrega AppointmentFormSection -> cuerpo que espera el backend (CitaRequest)
 export const crearCita = (datos) =>
   apiRequest('/citas', {

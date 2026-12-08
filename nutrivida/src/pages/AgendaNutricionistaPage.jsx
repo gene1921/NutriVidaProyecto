@@ -3,6 +3,7 @@ import { useCitas } from '../context/CitasContext';
 import { useServicios } from '../context/ServiciosContext';
 import { obtenerSesion } from '../utils/sesion';
 import { EstadoBadge } from '../components/atoms/EstadoBadge';
+import { AvisoRecordatorios } from '../components/organisms/AvisoRecordatorios';
 
 // Estados de una cita que todavía está por atender
 const VIGENTES = ['Pendiente', 'Confirmada', 'Reprogramada'];
@@ -109,6 +110,8 @@ export default function AgendaNutricionistaPage() {
           {cargando ? 'Actualizando...' : 'Actualizar'}
         </button>
       </div>
+
+      <AvisoRecordatorios />
 
       {!profesional && !cargando && (
         <div className="alert alert-warning" role="alert">
