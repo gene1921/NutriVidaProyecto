@@ -147,7 +147,8 @@ export const AdminDashboardPage = () => {
         onEliminar={eliminarServicio}
       />
     ),
-    criticos: <AdminCriticos nutricionistas={nutricionistas} citas={citas} />,
+    // Disponibilidad real desde el backend: GET /api/v1/reportes/criticos
+    criticos: <AdminCriticos />,
     categoriasAdmin: (
       <AdminCategorias
         resumen={resumenCategorias}
