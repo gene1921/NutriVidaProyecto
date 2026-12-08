@@ -18,6 +18,7 @@ import { AdminServicios } from '../components/organisms/admin/AdminServicios';
 import { AdminCriticos } from '../components/organisms/admin/AdminCriticos';
 import { AdminCategorias } from '../components/organisms/admin/AdminCategorias';
 import { AdminUsuarios } from '../components/organisms/admin/AdminUsuarios';
+import { AdminProfesionales } from '../components/organisms/admin/AdminProfesionales';
 import { AdminHistorial } from '../components/organisms/admin/AdminHistorial';
 import { AdminReportes } from '../components/organisms/admin/AdminReportes';
 
@@ -42,6 +43,7 @@ export const AdminDashboardPage = () => {
     eliminarServicio,
     crearCategoria,
     renombrarCategoria,
+    vincularCuenta,
   } = useServicios();
   const { citas, error: errorCitas, recargar: recargarCitas, cambiarEstadoCita } = useCitas();
   const [avisoCitas, setAvisoCitas] = useState('');
@@ -163,6 +165,14 @@ export const AdminDashboardPage = () => {
         onCrear={crearUsuarioApi}
         onEditar={editarUsuarioApi}
         onDesactivar={desactivarUsuarioApi}
+      />
+    ),
+    // PATCH /nutricionistas/{id}/cuenta (solo ADMIN); luego se vuelve a pedir la lista de profesionales
+    profesionales: (
+      <AdminProfesionales
+        nutricionistas={nutricionistas}
+        usuarios={usuarios}
+        onVincular={(id, usuarioId) => vincularCuenta(id, usuarioId).catch(manejarErrorApi)}
       />
     ),
     historial: <AdminHistorial citas={citas} />,

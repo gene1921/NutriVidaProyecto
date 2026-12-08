@@ -3,6 +3,10 @@ import { Link, Navigate } from 'react-router-dom';
 import { useCitas } from '../context/CitasContext';
 import { obtenerSesion } from '../utils/sesion';
 import { EstadoBadge } from '../components/atoms/EstadoBadge';
+import { AvisoRecordatorios } from '../components/organisms/AvisoRecordatorios';
+
+// Solo una cita por atender se puede reprogramar o cancelar
+const VIGENTES = ['Pendiente', 'Confirmada', 'Reprogramada'];
 
 export default function SolicitudEnCursoPage() {
   // Las solicitudes vienen del backend (GET /api/v1/citas) a través del CitasContext.
@@ -81,6 +85,8 @@ export default function SolicitudEnCursoPage() {
           + Nueva Solicitud
         </Link>
       </div>
+
+      <AvisoRecordatorios />
 
       {mensaje && (
         <div className={`alert alert-${mensaje.tipo}`} role={mensaje.tipo === 'danger' ? 'alert' : 'status'}>
@@ -167,7 +173,7 @@ export default function SolicitudEnCursoPage() {
                       Ver Detalle
                     </Link>
 
-                    {sol.estado !== 'Cancelada' && sol.estado !== 'Rechazada' && (
+                    {VIGENTES.includes(sol.estado || 'Pendiente') && (
                       <>
                         <button
                           type="button"

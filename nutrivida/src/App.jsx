@@ -21,6 +21,9 @@ import BlogPage from './pages/BlogPage';
 import BlogDetallePage from './pages/BlogDetallePage';
 import RegistroPage from './pages/RegistroPage';
 
+import AgendaNutricionistaPage from './pages/AgendaNutricionistaPage';
+import PerfilPage from './pages/PerfilPage';
+
 import RutaPrivada from './components/RutaPrivada';
 import SinPermisoPage from './pages/SinPermisoPage';
 import NoEncontradoPage from './pages/NoEncontradoPage';
@@ -131,6 +134,26 @@ function App() {
             element={
               <RutaPrivada roles={['ADMIN']}>
                 <AdminDashboardPage />
+              </RutaPrivada>
+            }
+          />
+
+          {/* Agenda del nutricionista: exige sesión y rol NUTRICIONISTA */}
+          <Route
+            path="/agenda"
+            element={
+              <RutaPrivada roles={['NUTRICIONISTA']}>
+                <AgendaNutricionistaPage />
+              </RutaPrivada>
+            }
+          />
+
+          {/* Perfil propio: exige sesión (cualquier rol) */}
+          <Route
+            path="/perfil"
+            element={
+              <RutaPrivada>
+                <PerfilPage />
               </RutaPrivada>
             }
           />

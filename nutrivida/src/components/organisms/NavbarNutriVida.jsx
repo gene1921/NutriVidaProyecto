@@ -40,6 +40,7 @@ export const NavbarNutriVida = () => {
   };
 
   const esAdmin = sesion?.rol === 'ADMIN';
+  const esNutricionista = sesion?.rol === 'NUTRICIONISTA';
 
   return (
     <Navbar
@@ -65,15 +66,27 @@ export const NavbarNutriVida = () => {
               </NavLink>
             ))}
 
-            {sesion && !esAdmin && (
+            {sesion && !esAdmin && !esNutricionista && (
               <NavLink to="/solicitud-en-curso" className={claseActiva}>
                 Mis Solicitudes
+              </NavLink>
+            )}
+
+            {esNutricionista && (
+              <NavLink to="/agenda" className={claseActiva}>
+                Mi Agenda
               </NavLink>
             )}
 
             {esAdmin && (
               <NavLink to="/admin" className={claseActiva}>
                 Panel Admin
+              </NavLink>
+            )}
+
+            {sesion && (
+              <NavLink to="/perfil" className={claseActiva}>
+                Mi Perfil
               </NavLink>
             )}
 

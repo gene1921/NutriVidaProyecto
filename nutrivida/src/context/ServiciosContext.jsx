@@ -64,6 +64,7 @@ export const ServiciosProvider = ({ children }) => {
     if (!categoria?.id) throw new Error('No se encontró la categoría en el servidor.');
     return api.renombrarCategoria(categoria.id, nueva);
   });
+  const vincularCuenta = conRecarga((id, usuarioId) => api.vincularCuentaNutricionista(id, usuarioId));
 
   return (
     <ServiciosContext.Provider
@@ -79,6 +80,7 @@ export const ServiciosProvider = ({ children }) => {
         eliminarServicio,
         crearCategoria,
         renombrarCategoria,
+        vincularCuenta,
       }}
     >
       {children}

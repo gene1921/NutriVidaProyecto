@@ -33,7 +33,7 @@ export const AdminSolicitudes = ({ citas, onCambiarEstado }) => {
           value={filtroEstado}
           onChange={(e) => setFiltroEstado(e.target.value)}
         >
-          {['Todas', 'Pendiente', 'Confirmada', 'Reprogramada', 'Cancelada', 'Rechazada'].map((e) => (
+          {['Todas', 'Pendiente', 'Confirmada', 'Reprogramada', 'Cancelada', 'Rechazada', 'Atendida', 'No asistió'].map((e) => (
             <option key={e} value={e}>{e}</option>
           ))}
         </select>
