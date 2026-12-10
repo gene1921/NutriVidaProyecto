@@ -35,3 +35,14 @@ export const registrarMedicion = (pacienteId, datos) =>
       notas: datos.notas?.trim() || null,
     },
   });
+
+// ---------- Plan alimenticio ----------
+
+// Del más reciente al más antiguo; el primero viene con vigente = true
+export const listarPlanes = (pacienteId) => apiRequest(`${base(pacienteId)}/planes`);
+
+export const registrarPlan = (pacienteId, datos) =>
+  apiRequest(`${base(pacienteId)}/planes`, {
+    metodo: 'POST',
+    cuerpo: { fecha: datos.fecha, indicaciones: datos.indicaciones.trim() },
+  });

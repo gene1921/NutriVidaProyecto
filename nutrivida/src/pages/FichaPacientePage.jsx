@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { listarMediciones, verFicha } from '../services/clinicaService';
+import { listarMediciones, listarPlanes, verFicha } from '../services/clinicaService';
 import { FichaClinicaSection } from '../components/organisms/FichaClinicaSection';
 import { MedicionesSection } from '../components/organisms/MedicionesSection';
+import { PlanAlimenticioSection } from '../components/organisms/PlanAlimenticioSection';
 
 /**
- * Ficha de un paciente para su nutricionista (ruta /agenda/paciente/:id, solo rol NUTRICIONISTA).
+ * Ficha de un paciente para su nutricionista: ficha clínica, mediciones y plan alimenticio (ruta /agenda/paciente/:id, solo rol NUTRICIONISTA).
  * Se abre con el botón "Ver ficha" de Mi Agenda. El backend solo entrega los datos si el paciente tiene
  * (o tuvo) una cita con el profesional vinculado a esta cuenta; si no, responde 403 y se muestra el aviso.
  */
@@ -14,6 +15,7 @@ export default function FichaPacientePage() {
   const { state } = useLocation(); // { nombre } enviado desde Mi Agenda (solo para mostrarlo mientras carga)
   const [ficha, setFicha] = useState(null);
   const [mediciones, setMediciones] = useState([]);
+  const [planes, setPlanes] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
 
@@ -21,14 +23,16 @@ export default function FichaPacientePage() {
     () => listarMediciones(id).then(setMediciones),
     [id]
   );
+  const cargarPlanes = useCallback(() => listarPlanes(id).then(setPlanes), [id]);
 
   useEffect(() => {
     setCargando(true);
     setError(null);
-    Promise.all([verFicha(id), listarMediciones(id)])
-      .then(([f, m]) => {
+    Promise.all([verFicha(id), listarMediciones(id), listarPlanes(id)])
+      .then(([f, m, p]) => {
         setFicha(f);
         setMediciones(m);
+        setPlanes(p);
       })
       .catch((err) => setError(err))
       .finally(() => setCargando(false));
@@ -56,6 +60,7 @@ export default function FichaPacientePage() {
         <>
           <FichaClinicaSection pacienteId={id} ficha={ficha} onGuardada={setFicha} />
           <MedicionesSection pacienteId={id} mediciones={mediciones} onRegistrada={cargarMediciones} />
+          <PlanAlimenticioSection pacienteId={id} planes={planes} onRegistrado={cargarPlanes} />
         </>
       )}
     </main>
