@@ -47,7 +47,7 @@ describe('FichaPacientePage (ficha clínica del paciente para su nutricionista)'
     renderPagina();
 
     expect(await screen.findByRole('heading', { name: 'Paciente Prueba' })).toBeInTheDocument();
-    expect(screen.getByDisplayValue('Bajar 5 kg en 3 meses')).toBeInTheDocument();
+    expect(await screen.findByDisplayValue('Bajar 5 kg en 3 meses')).toBeInTheDocument();
     expect(screen.getByText('Sobrepeso')).toBeInTheDocument();
     expect(screen.getByText('Desayuno: avena con fruta.')).toBeInTheDocument();
   });
