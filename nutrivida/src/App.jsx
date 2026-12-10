@@ -22,6 +22,7 @@ import BlogDetallePage from './pages/BlogDetallePage';
 import RegistroPage from './pages/RegistroPage';
 
 import AgendaNutricionistaPage from './pages/AgendaNutricionistaPage';
+import FichaPacientePage from './pages/FichaPacientePage';
 import PerfilPage from './pages/PerfilPage';
 
 import RutaPrivada from './components/RutaPrivada';
@@ -144,6 +145,16 @@ function App() {
             element={
               <RutaPrivada roles={['NUTRICIONISTA']}>
                 <AgendaNutricionistaPage />
+              </RutaPrivada>
+            }
+          />
+
+          {/* Ficha de un paciente de la agenda: exige rol NUTRICIONISTA (el backend revisa que sea su paciente) */}
+          <Route
+            path="/agenda/paciente/:id"
+            element={
+              <RutaPrivada roles={['NUTRICIONISTA']}>
+                <FichaPacientePage />
               </RutaPrivada>
             }
           />

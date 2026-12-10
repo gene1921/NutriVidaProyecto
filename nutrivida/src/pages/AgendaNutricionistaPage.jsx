@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useCitas } from '../context/CitasContext';
 import { useServicios } from '../context/ServiciosContext';
 import { obtenerSesion } from '../utils/sesion';
@@ -63,6 +64,17 @@ export default function AgendaNutricionistaPage() {
       setEnviandoId(null);
     }
   };
+
+  // Ficha clínica del paciente (ficha, mediciones y plan), disponible en todas las pestañas
+  const verFicha = (cita) => (
+    <Link
+      to={`/agenda/paciente/${cita.pacienteId}`}
+      state={{ nombre: cita.nombre }}
+      className="btn btn-sm btn-outline-success"
+    >
+      Ver ficha
+    </Link>
+  );
 
   const botones = (cita) => {
     const ocupado = enviandoId === cita.id;
@@ -160,7 +172,7 @@ export default function AgendaNutricionistaPage() {
                 <th className="d-none d-md-table-cell">Servicio</th>
                 <th className="d-none d-lg-table-cell">Motivo</th>
                 <th className="d-none d-md-table-cell">Estado</th>
-                {pestana !== 'historial' && <th>Acciones</th>}
+                <th>Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -178,11 +190,12 @@ export default function AgendaNutricionistaPage() {
                   <td className="d-none d-md-table-cell">{cita.servicio}</td>
                   <td className="d-none d-lg-table-cell">{cita.motivo || '—'}</td>
                   <td className="d-none d-md-table-cell"><EstadoBadge estado={cita.estado} /></td>
-                  {pestana !== 'historial' && (
-                    <td>
-                      <div className="d-flex flex-wrap gap-1">{botones(cita)}</div>
-                    </td>
-                  )}
+                  <td>
+                    <div className="d-flex flex-wrap gap-1">
+                      {botones(cita)}
+                      {verFicha(cita)}
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
