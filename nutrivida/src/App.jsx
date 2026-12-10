@@ -23,6 +23,7 @@ import RegistroPage from './pages/RegistroPage';
 
 import AgendaNutricionistaPage from './pages/AgendaNutricionistaPage';
 import FichaPacientePage from './pages/FichaPacientePage';
+import MiProgresoPage from './pages/MiProgresoPage';
 import PerfilPage from './pages/PerfilPage';
 
 import RutaPrivada from './components/RutaPrivada';
@@ -155,6 +156,16 @@ function App() {
             element={
               <RutaPrivada roles={['NUTRICIONISTA']}>
                 <FichaPacientePage />
+              </RutaPrivada>
+            }
+          />
+
+          {/* Progreso del paciente: exige rol PACIENTE (solo ve sus propios datos) */}
+          <Route
+            path="/mi-progreso"
+            element={
+              <RutaPrivada roles={['PACIENTE']}>
+                <MiProgresoPage />
               </RutaPrivada>
             }
           />

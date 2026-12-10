@@ -72,6 +72,12 @@ export const NavbarNutriVida = () => {
               </NavLink>
             )}
 
+            {sesion?.rol === 'PACIENTE' && (
+              <NavLink to="/mi-progreso" className={claseActiva}>
+                Mi Progreso
+              </NavLink>
+            )}
+
             {esNutricionista && (
               <NavLink to="/agenda" className={claseActiva}>
                 Mi Agenda
